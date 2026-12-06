@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Smart Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1020;color:#f5f7ff;
+ font-family:Arial,sans-serif;padding:25px 16px;
+}
+.container{max-width:650px;margin:auto}
+header{text-align:center;padding:35px 10px}
+.logo{font-size:42px}
+h1{font-size:32px;margin:12px 0}
+header p{color:#aab4ce;line-height:1.6}
+.card{
+ background:#151d32;border:1px solid #303b57;
+ border-radius:18px;padding:20px;margin-top:20px
+}
+textarea{
+ width:100%;height:145px;background:#0b1020;
+ color:white;border:1px solid #45516e;
+ border-radius:12px;padding:15px;font-size:16px;
+ resize:vertical
+}
+button{
+ background:#7167f5;color:white;border:0;
+ padding:14px 20px;border-radius:12px;
+ font-size:16px;font-weight:bold;cursor:pointer
+}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions button{flex:1}
+.secondary{background:#303b57}
+#answer{
+ white-space:pre-wrap;line-height:1.7;
+ color:#dce4ff;overflow-wrap:anywhere
+}
+footer{text-align:center;color:#8994ad;padding:30px 5px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">✨</div>
+<h1>AI Smart Assistant</h1>
+<p>Your smart companion for learning, coding and everyday tasks.</p>
+</header>
+
+<div class="card">
+<h2>How can I help you?</h2>
+<textarea id="question" placeholder="Write your question here..."></textarea>
+<div class="actions">
+<button onclick="ask()">Get Started</button>
+<button class="secondary" onclick="clearApp()">Clear</button>
+</div>
+</div>
+
+<div class="card">
+<h2>Assistant Response</h2>
+<p id="answer">Your response will appear here.</p>
+</div>
+
+<footer>
+<p>Open Source Project</p>
+<p>Built with ❤️ by the community</p>
+</footer>
+</div>
+
+<script>
+function ask(){
+const q=document.getElementById('question').value.trim();
+const a=document.getElementById('answer');
+if(!q){
+a.textContent='Please write a question first.';
+return;
+}
+a.textContent='Thanks for your question! This is the first version of AI Smart Assistant. An AI connection will be added in a future update.';
+}
+function clearApp(){
+document.getElementById('question').value='';
+document.getElementById('answer').textContent='Your response will appear here.';
+}
+</script>
+</body>
+</html>

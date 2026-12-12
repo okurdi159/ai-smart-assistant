@@ -1,0 +1,80 @@
+# AI Smart Assistant
+
+A lightweight, responsive AI chat interface for learning, coding, and everyday questions. The browser talks to a same-origin serverless endpoint, which keeps the Gemini API key on the server.
+
+## Features
+
+- Responsive chat interface with keyboard support and accessible status updates.
+- Multi-turn context kept in memory in the current browser tab; it is not saved across reloads.
+- Server-side Gemini API integration with bounded conversation context and output size.
+- Input validation, request timeouts, best-effort per-instance rate limiting, and generic provider errors.
+- Content Security Policy and additional browser security headers for Vercel deployments.
+- No runtime npm dependencies.
+
+## Requirements
+
+- Node.js 22.x.
+- A Google Gemini API key from Google AI Studio.
+- A Vercel project to deploy the serverless API and static frontend.
+
+## Run locally
+
+1. Copy `.env.example` to `.env.local` and set `GEMINI_API_KEY` to your own key. Do not commit the key.
+2. Run the Vercel development server with `npx vercel dev` (install the Vercel CLI or allow `npx` to download it).
+3. Open the local URL printed by Vercel.
+
+The static page can be previewed with any local static server, but chat requests require the Vercel serverless runtime.
+
+## Deploy to Vercel
+
+1. Import this GitHub repository into Vercel, or link it using the Vercel CLI.
+2. In the Vercel project settings, add `GEMINI_API_KEY` for the environments you intend to use (Production, Preview, and/or Development). Keep it as a server-side environment variable; do not use a `NEXT_PUBLIC_` or `VITE_` prefix.
+3. Deploy the project. Vercel serves the root `index.html` and exposes `api/chat.js` at `/api/chat`.
+4. After changing environment variables, create a new deployment for the changes to take effect.
+
+No separate build command or output directory is required.
+
+## Configuration and limits
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | Yes for chat | Server-side Google Gemini API key. |
+
+The API accepts a message up to 4,000 characters, up to five prior exchanges, and a 64 KiB request body. It times out provider requests after 15 seconds and caps generated output at 1,024 tokens. Its in-memory limit allows 10 requests per client per minute **per running function instance**. Serverless instances do not share memory, so this is a best-effort safeguard, not a distributed quota; a public high-traffic deployment should add a durable rate limiter, provider usage alerts, and billing limits.
+
+## Tests
+
+Run the API unit tests with:
+
+```sh
+npm test
+```
+
+The tests mock the Gemini service and do not require a live API key or incur provider charges.
+
+## Project layout
+
+```text
+.
+├── api/
+│   └── chat.js          # Validated, rate-limited Gemini proxy
+├── test/
+│   └── chat.test.js     # API behavior tests
+├── app.js               # Browser chat behavior
+├── index.html           # Vercel static entry point
+├── styles.css           # Responsive interface styles
+├── vercel.json          # Browser security headers
+└── package.json         # Node module mode and test command
+```
+
+## Privacy
+
+Conversation content is held in browser memory only for the current page session and sent to Google's Gemini API when you submit a message. The project does not persist chat history or include analytics. Avoid sending sensitive or confidential information.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development and pull request guidance.
+
+## License
+
+This project is distributed under the MIT License. See [LICENSE](LICENSE).

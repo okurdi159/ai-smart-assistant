@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10172a">
+    <meta name="description" content="A simple AI assistant for learning, coding, and everyday questions.">
+    <title>AI Smart Assistant</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="AI Smart Assistant home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>AI Smart Assistant</span>
+        </a>
+        <span class="availability"><span aria-hidden="true"></span> Ready to help</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A little help goes a long way</p>
+        <h1 id="page-title">What would you like to <span>figure out?</span></h1>
+        <p class="intro-copy">Ask a question, explore an idea, or get a hand with your next project.</p>
+      </section>
+
+      <section class="chat-card" aria-label="Chat with the assistant">
+        <div class="conversation" id="conversation" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversation">
+          <div class="welcome-message">
+            <span class="assistant-avatar" aria-hidden="true">✦</span>
+            <div class="message-content">
+              <p class="message-label">Assistant</p>
+              <p>Hi there! I'm ready when you are. What can I help you with?</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="composer" id="chat-form">
+          <label class="sr-only" for="question">Your message</label>
+          <textarea
+            id="question"
+            name="message"
+            rows="3"
+            maxlength="4000"
+            placeholder="Type your question here..."
+            required
+          ></textarea>
+          <div class="composer-footer">
+            <div class="composer-hints">
+              <span id="char-count">0 / 4000</span>
+              <span class="keyboard-hint">Use Ctrl + Enter to send</span>
+            </div>
+            <div class="composer-actions">
+              <button class="clear-button" id="clear-button" type="button">Clear chat</button>
+              <button class="send-button" id="send-button" type="submit">
+                <span>Send message</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <p class="privacy-note" id="status-message" role="status">Your conversation stays in this tab and is not saved after you leave.</p>
+      <footer class="site-footer">
+        <span>AI Smart Assistant</span>
+        <span>Thoughtful help, one question at a time.</span>
+      </footer>
+    </main>
+  </body>
+</html>

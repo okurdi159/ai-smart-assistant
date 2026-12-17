@@ -1,5 +1,6 @@
 import { appendExchange, buildChatRequest, formatTranscript } from "./chat-utils.js";
 import { translations, directionFor, errorKeyForStatus } from "./i18n.js";
+import { isDemoMode, demoExamples, demoReply } from "./demo.js";
 
 const form = document.querySelector("#chat-form");
 const questionInput = document.querySelector("#question");
@@ -10,9 +11,12 @@ const exportButton = document.querySelector("#export-button");
 const language = document.querySelector("#language");
 const characterCount = document.querySelector("#char-count");
 const statusMessage = document.querySelector("#status-message");
+const demo = isDemoMode(window.location.search);
+const modeLink = document.querySelector("#mode-link");
+const examples = document.querySelector("#demo-examples");
 const history = [];
 const transcript = [];
-let statusKey = "privacy";
+let statusKey = demo ? "demoPrivacy" : "privacy";
 let busy = false;
 
 function t(key) { return translations[language.value][key]; }
@@ -27,6 +31,21 @@ function applyLanguage() {
   document.querySelectorAll("[data-label]").forEach(el => el.setAttribute("aria-label", t(el.dataset.label)));
   questionInput.placeholder = t("placeholder");
   sendButton.querySelector("span").textContent = t(busy ? "sending" : "send");
+  modeLink.href = demo ? "/" : "/?demo=1";
+  modeLink.textContent = t(demo ? "liveMode" : "tryDemo");
+  examples.hidden = !demo;
+  document.querySelector("#demo-notice").hidden = !demo;
+  if (demo) {
+    examples.replaceChildren(...demoExamples(language.value).map(prompt => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "example-button";
+      button.textContent = prompt;
+      button.disabled = busy;
+      button.addEventListener("click", () => { questionInput.value = prompt; updateCount(); questionInput.focus(); });
+      return button;
+    }));
+  }
   setStatus(statusKey);
 }
 function appendMessage(role, text, copyKey) {
@@ -58,13 +77,14 @@ function appendMessage(role, text, copyKey) {
   conversation.scrollTop = conversation.scrollHeight;
   return textElement;
 }
-function showWelcomeMessage() { appendMessage("assistant", t("welcome"), "welcome"); }
+function showWelcomeMessage() { const key = demo ? "demoWelcome" : "welcome"; appendMessage("assistant", t(key), key); }
 function setBusy(value) {
   busy = value;
   sendButton.disabled = value;
   clearButton.disabled = value;
   questionInput.disabled = value;
   language.disabled = value;
+  examples.querySelectorAll("button").forEach(button => { button.disabled = value; });
   exportButton.disabled = value || transcript.length === 0;
   sendButton.querySelector("span").textContent = t(value ? "sending" : "send");
   if (value) conversation.setAttribute("aria-busy", "true");
@@ -72,6 +92,7 @@ function setBusy(value) {
 }
 function updateCount() { characterCount.textContent = `${questionInput.value.length} / 4000`; }
 async function sendMessage(message) {
+  if (demo) return demoReply(message, language.value);
   const response = await fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -100,7 +121,7 @@ form.addEventListener("submit", async event => {
     replyText.textContent = reply;
     appendExchange(history, message, reply);
     transcript.push({ role: "user", content: message }, { role: "assistant", content: reply });
-    setStatus("privacy");
+    setStatus(demo ? "demoPrivacy" : "privacy");
     questionInput.value = "";
     updateCount();
   } catch (error) {
@@ -134,15 +155,15 @@ clearButton.addEventListener("click", () => {
   questionInput.value = "";
   updateCount();
   setBusy(false);
-  setStatus("privacy");
+  setStatus(demo ? "demoPrivacy" : "privacy");
   questionInput.focus();
 });
 exportButton.addEventListener("click", () => {
-  const blob = new Blob([formatTranscript(transcript, translations[language.value])], { type: "text/plain;charset=utf-8" });
+  const blob = new Blob([demo ? t("demoNotice") + "\n\n" : "", formatTranscript(transcript, translations[language.value])], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "ai-smart-assistant-chat.txt";
+  a.download = demo ? "ai-smart-assistant-demo.txt" : "ai-smart-assistant-chat.txt";
   document.body.append(a);
   a.click();
   a.remove();

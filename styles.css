@@ -438,3 +438,11 @@ h1 span {
   .composer-actions { flex-wrap: wrap; justify-content: flex-end; }
   .send-button { flex: 1; }
 }
+
+.mode-controls { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.mode-controls a { color: #d3ceff; font-size: 14px; }
+.demo-notice { color: #c5ccec; font-size: 13px; margin: 0 0 12px; }
+.demo-examples { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 14px; }
+.demo-examples[hidden] { display: none; }
+.example-button { background: transparent; color: #d3ceff; border: 1px solid var(--border); border-radius: 10px; padding: 10px; cursor: pointer; text-align: start; }
+.example-button:hover { background: #34315f; }

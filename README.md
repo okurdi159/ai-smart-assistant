@@ -1,11 +1,13 @@
 # AI Smart Assistant
 
-A lightweight, responsive AI chat interface for learning, coding, and everyday questions. The browser talks to a same-origin serverless endpoint, which keeps the Gemini API key on the server.
+A lightweight, responsive, open-source AI chat interface for learning, coding, and everyday questions in English and Central Kurdish (Sorani). The browser talks to a same-origin serverless endpoint, which keeps the Gemini API key on the server.
 
 ## Features
 
 - Responsive chat interface with keyboard support and accessible status updates.
-- Multi-turn context kept in memory in the current browser tab; it is not saved across reloads.
+- English and Sorani interface with right-to-left layout, translated feedback and mixed-direction messages.
+- Multi-turn context kept in memory in the current browser tab; it is not saved across reloads. Long conversations retain the latest complete exchanges within the request limits.
+- Optional local plain-text download of successful exchanges.
 - Server-side Gemini API integration with bounded conversation context and output size.
 - Input validation, request timeouts, best-effort per-instance rate limiting, and generic provider errors.
 - Content Security Policy and additional browser security headers for Vercel deployments.
@@ -50,7 +52,7 @@ Run the API unit tests with:
 npm test
 ```
 
-The tests mock the Gemini service and do not require a live API key or incur provider charges.
+The tests mock the Gemini service and do not require a live API key or incur provider charges. The suite also covers multilingual text, context limits and transcript formatting.
 
 ## Project layout
 
@@ -61,6 +63,8 @@ The tests mock the Gemini service and do not require a live API key or incur pro
 ├── test/
 │   └── chat.test.js     # API behavior tests
 ├── app.js               # Browser chat behavior
+├── chat-utils.js        # Request bounds and transcript formatting
+├── i18n.js              # English and Central Kurdish interface strings
 ├── index.html           # Vercel static entry point
 ├── styles.css           # Responsive interface styles
 ├── vercel.json          # Browser security headers
@@ -69,7 +73,13 @@ The tests mock the Gemini service and do not require a live API key or incur pro
 
 ## Privacy
 
-Conversation content is held in browser memory only for the current page session and sent to Google's Gemini API when you submit a message. The project does not persist chat history or include analytics. Avoid sending sensitive or confidential information.
+Conversation content is held in browser memory only for the current page session and sent to Google's Gemini API when you submit a message. The project does not persist chat history or include analytics. If you choose Download chat, a plaintext copy is saved by your browser. The interface language setting does not guarantee an answer in that language; ask the model in your preferred language. Google Gemini receives the messages and applies its own data-handling terms. Avoid sending sensitive or confidential information.
+
+## Central Kurdish (سۆرانی)
+
+لە هەڵبژاردنی زمان لە سەرەوەی ڕووکارەکە، کوردی هەڵبژێرە. گفتوگۆکە دەتوانیت بە فایلی دەق دابگریت. بەرنامەکە گفتوگۆ لە سێرڤەرەکە هەڵناگرێت، بەڵام پەیامەکان بۆ Google Gemini دەنێردرێن.
+
+Corrections to the Sorani translation, keyboard accessibility, and right-to-left layout are welcome. Please describe specific issues and include reproduction steps.
 
 ## Contributing
 

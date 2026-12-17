@@ -192,3 +192,17 @@ test("limits requests from one client and supplies a retry interval", async () =
   assert.equal(results[10].statusCode, 429);
   assert.ok(Number(results[10].headers["retry-after"]) > 0);
 });
+
+test("combines visible Gemini text parts and excludes thought parts", async () => {
+  process.env.GEMINI_API_KEY = "test-key";
+  globalThis.fetch = async () => ({
+    ok: true,
+    json: async () => ({ candidates: [{ content: { parts: [
+      { text: "private reasoning", thought: true },
+      { text: "سڵاو" }, { text: "!" }, { inlineData: {} },
+    ] } }] }),
+  });
+  const res = await request({ body: { message: "hello" } });
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.body, { reply: "سڵاو!" });
+});

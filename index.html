@@ -8,7 +8,7 @@
     <title>AI Smart Assistant</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/styles.css">
-    <script src="/app.js" defer></script>
+    <script src="/app.js" type="module"></script>
   </head>
   <body>
     <main class="app-shell">
@@ -17,17 +17,21 @@
           <span class="brand-mark" aria-hidden="true">✦</span>
           <span>AI Smart Assistant</span>
         </a>
-        <span class="availability"><span aria-hidden="true"></span> Ready to help</span>
+        <label class="language-picker">
+          <span class="sr-only" data-copy="language">Interface language</span>
+          <select id="language"><option value="en">English</option><option value="ckb" lang="ckb" dir="rtl">کوردی</option></select>
+        </label>
       </header>
 
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">A little help goes a long way</p>
-        <h1 id="page-title">What would you like to <span>figure out?</span></h1>
-        <p class="intro-copy">Ask a question, explore an idea, or get a hand with your next project.</p>
+        <h1 id="page-title" data-copy="title">What would you like to figure out?</h1>
+        <p class="intro-copy" data-copy="intro">Ask a question, explore an idea, or get a hand with your next project.</p>
       </section>
 
-      <section class="chat-card" aria-label="Chat with the assistant">
-        <div class="conversation" id="conversation" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversation">
+      <div class="mode-controls"><a id="mode-link" href="/?demo=1">Try free demo</a></div>
+      <p id="demo-notice" class="demo-notice" data-copy="demoNotice" hidden>Local demo · Prepared examples, not AI-generated answers.</p>
+      <section class="chat-card" aria-label="Chat with the assistant" data-label="chat">
+        <div class="conversation" id="conversation" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversation" data-label="conversation">
           <div class="welcome-message">
             <span class="assistant-avatar" aria-hidden="true">✦</span>
             <div class="message-content">
@@ -37,10 +41,11 @@
           </div>
         </div>
 
-        <form class="composer" id="chat-form">
-          <label class="sr-only" for="question">Your message</label>
+        <div id="demo-examples" class="demo-examples" hidden></div>
+        <form class="composer" id="chat-form" method="post" action="/api/chat">
+          <label class="sr-only" for="question" data-copy="question">Your message</label>
           <textarea
-            id="question"
+            id="question" dir="auto"
             name="message"
             rows="3"
             maxlength="4000"
@@ -50,12 +55,12 @@
           <div class="composer-footer">
             <div class="composer-hints">
               <span id="char-count">0 / 4000</span>
-              <span class="keyboard-hint">Use Ctrl + Enter to send</span>
+              <span class="keyboard-hint" data-copy="shortcut">Use Ctrl + Enter to send</span>
             </div>
             <div class="composer-actions">
-              <button class="clear-button" id="clear-button" type="button">Clear chat</button>
-              <button class="send-button" id="send-button" type="submit">
-                <span>Send message</span>
+              <button class="clear-button" id="clear-button" data-copy="clear" type="button">Clear chat</button>
+              <button class="send-button" id="send-button" type="submit" disabled>
+                <span data-copy="send">Send message</span>
                 <span aria-hidden="true">↗</span>
               </button>
             </div>
@@ -63,10 +68,11 @@
         </form>
       </section>
 
-      <p class="privacy-note" id="status-message" role="status">Your conversation stays in this tab and is not saved after you leave.</p>
+      <div class="chat-tools"><button id="export-button" class="clear-button" type="button" data-copy="export" disabled>Download chat</button></div>
+      <p class="privacy-note" id="status-message" role="status">Messages are sent to Google Gemini. This app does not save your chat after you leave.</p>
       <footer class="site-footer">
         <span>AI Smart Assistant</span>
-        <span>Thoughtful help, one question at a time.</span>
+        <a href="https://github.com/okurdi159/ai-smart-assistant">GitHub</a>
       </footer>
     </main>
   </body>

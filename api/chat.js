@@ -185,7 +185,10 @@ export default async function handler(req, res) {
     }
 
     const data = await upstream.json();
-    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    const parts = data?.candidates?.[0]?.content?.parts;
+    const reply = Array.isArray(parts)
+      ? parts.filter((part) => part && part.thought !== true && typeof part.text === "string").map((part) => part.text).join("")
+      : "";
     if (typeof reply !== "string" || !reply.trim()) {
       return respond(res, 502, { error: "The AI provider returned an empty response." });
     }

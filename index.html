@@ -28,6 +28,8 @@
         <p class="intro-copy" data-copy="intro">Ask a question, explore an idea, or get a hand with your next project.</p>
       </section>
 
+      <div class="mode-controls"><a id="mode-link" href="/?demo=1">Try free demo</a></div>
+      <p id="demo-notice" class="demo-notice" data-copy="demoNotice" hidden>Local demo · Prepared examples, not AI-generated answers.</p>
       <section class="chat-card" aria-label="Chat with the assistant" data-label="chat">
         <div class="conversation" id="conversation" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversation" data-label="conversation">
           <div class="welcome-message">
@@ -39,6 +41,7 @@
           </div>
         </div>
 
+        <div id="demo-examples" class="demo-examples" hidden></div>
         <form class="composer" id="chat-form" method="post" action="/api/chat">
           <label class="sr-only" for="question" data-copy="question">Your message</label>
           <textarea

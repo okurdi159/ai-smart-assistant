@@ -26,11 +26,13 @@ body {
 }
 
 button,
-textarea {
+textarea,
+select {
   font: inherit;
 }
 
 button:focus-visible,
+select:focus-visible,
 textarea:focus-visible,
 a:focus-visible {
   outline: 3px solid #c1baff;
@@ -188,7 +190,10 @@ h1 span {
   max-width: min(82%, 620px);
   padding: 11px 15px;
   border: 1px solid #45417c;
-  border-radius: 14px 14px 3px 14px;
+  border-start-start-radius: 14px;
+  border-start-end-radius: 14px;
+  border-end-start-radius: 14px;
+  border-end-end-radius: 3px;
   background: #34315f;
   color: #f3f1ff;
 }
@@ -410,4 +415,26 @@ h1 span {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+.language-picker select {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px;
+  color: #eef2ff;
+  background: var(--panel);
+  max-width: 100%;
+}
+.chat-tools { display: flex; justify-content: flex-end; margin-top: 12px; }
+.chat-tools button { font-size: 13px; min-height: 40px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
+.chat-tools button:disabled { opacity: .5; cursor: not-allowed; }
+.site-footer a { color: #b6aefe; }
+[dir="rtl"] h1 { letter-spacing: 0; line-height: 1.5; }
+[dir="rtl"] .composer-hints { text-align: start; }
+@media (max-width: 600px) {
+  .composer-footer { flex-direction: column; align-items: stretch; }
+  .composer-hints { max-width: none; flex-direction: row; justify-content: space-between; }
+  .composer-actions { flex-wrap: wrap; justify-content: flex-end; }
+  .send-button { flex: 1; }
 }

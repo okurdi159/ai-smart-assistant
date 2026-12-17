@@ -1,0 +1,36 @@
+export const translations = {
+  en: {
+    language: "Interface language", ready: "Ready to help",
+    title: "What would you like to figure out?",
+    intro: "Ask a question, explore an idea, or get a hand with your next project.",
+    chat: "Chat with the assistant", conversation: "Conversation", assistant: "Assistant", user: "You",
+    welcome: "Hi there! What can I help you with?", question: "Your message",
+    placeholder: "Type your question here...", shortcut: "Use Ctrl + Enter to send",
+    clear: "Clear chat", send: "Send message", sending: "Sending...", thinking: "Thinking...",
+    privacy: "Messages are sent to Google Gemini. This app does not save your chat after you leave.",
+    empty: "Type a message before sending.", working: "The assistant is working on your message...",
+    failed: "Your message could not be completed. You can try again.", network: "Unable to connect. Check your connection and try again.",
+    invalid: "The message or conversation was not accepted.", unavailable: "The AI service is unavailable. Try again later.",
+    rate: "Too many requests. Please wait before trying again.", timeout: "The assistant took too long to respond. Please try again.",
+    unreadable: "The assistant returned an unreadable or empty response. Please try again.",
+    export: "Download chat", exported: "Chat downloaded as a text file.",
+  },
+  ckb: {
+    language: "زمانی ڕووکار", ready: "ئامادەی یارمەتیدانە",
+    title: "دەتەوێت چی بزانیت؟",
+    intro: "پرسیار بکە، بیرۆکەیەک بپشکنە، یان یارمەتی بۆ پرۆژەی داهاتووت وەربگرە.",
+    chat: "گفتوگۆ لەگەڵ یاریدەدەر", conversation: "گفتوگۆ", assistant: "یاریدەدەر", user: "تۆ",
+    welcome: "سڵاو! چۆن دەتوانم یارمەتیت بدەم؟", question: "پەیامەکەت",
+    placeholder: "پرسیارەکەت لێرە بنووسە...", shortcut: "بۆ ناردن Ctrl + Enter بەکاربهێنە",
+    clear: "سڕینەوەی گفتوگۆ", send: "ناردنی پەیام", sending: "لە ناردندایە...", thinking: "لە بیرکردنەوەدایە...",
+    privacy: "پەیامەکان بۆ Google Gemini دەنێردرێن. ئەم بەرنامەیە گفتوگۆکەت دوای دەرچوونت هەڵناگرێت.",
+    empty: "پێش ناردن پەیامێک بنووسە.", working: "یاریدەدەر کار لەسەر پەیامەکەت دەکات...",
+    failed: "وەڵامدانەوە سەرکەوتوو نەبوو. دەتوانیت دووبارە هەوڵ بدەیتەوە.", network: "پەیوەندی بە خزمەتگوزارییەکەوە سەرکەوتوو نەبوو. ئینتەرنێتەکەت بپشکنە.",
+    invalid: "پەیام یان گفتوگۆکە قبوڵ نەکرا.", unavailable: "خزمەتگوزارییەکە ئێستا بەردەست نییە. دواتر هەوڵ بدەوە.",
+    rate: "داواکاری زۆرە. کەمێک چاوەڕێ بکە.", timeout: "وەڵامدانەوە زۆر خایاند. دووبارە هەوڵ بدەوە.",
+    unreadable: "وەڵامەکە بەتاڵ بوو یان نەدەخوێندرایەوە. دووبارە هەوڵ بدەوە.",
+    export: "داگرتنی گفتوگۆ", exported: "گفتوگۆکە بە شێوەی فایلی دەق داگیرا.",
+  },
+};
+export const directionFor = (locale) => locale === "ckb" ? "rtl" : "ltr";
+export const errorKeyForStatus = (status) => status === 429 ? "rate" : status === 504 ? "timeout" : status >= 400 && status < 500 ? "invalid" : "unavailable";

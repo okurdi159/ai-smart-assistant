@@ -13,6 +13,10 @@ export const translations = {
     invalid: "The message or conversation was not accepted.", unavailable: "The AI service is unavailable. Try again later.",
     rate: "Too many requests. Please wait before trying again.", timeout: "The assistant took too long to respond. Please try again.",
     unreadable: "The assistant returned an unreadable or empty response. Please try again.",
+    tryDemo: "Try free demo", liveMode: "Open live AI",
+    demoNotice: "Local demo · Prepared examples, not AI-generated answers.",
+    demoWelcome: "Choose one of the examples below to test the interface without an API key.",
+    demoPrivacy: "Demo messages stay in this browser session; they are not sent to Gemini.",
     export: "Download chat", exported: "Chat downloaded as a text file.",
   },
   ckb: {
@@ -29,6 +33,10 @@ export const translations = {
     invalid: "پەیام یان گفتوگۆکە قبوڵ نەکرا.", unavailable: "خزمەتگوزارییەکە ئێستا بەردەست نییە. دواتر هەوڵ بدەوە.",
     rate: "داواکاری زۆرە. کەمێک چاوەڕێ بکە.", timeout: "وەڵامدانەوە زۆر خایاند. دووبارە هەوڵ بدەوە.",
     unreadable: "وەڵامەکە بەتاڵ بوو یان نەدەخوێندرایەوە. دووبارە هەوڵ بدەوە.",
+    tryDemo: "تاقیکردنەوەی بەخۆڕایی", liveMode: "چوونە دۆخی AI",
+    demoNotice: "دۆخی تاقیکردنەوە · نموونەی ئامادەکراو، نەک وەڵامی AI.",
+    demoWelcome: "یەکێک لە نموونەکان هەڵبژێرە بۆ تاقیکردنەوەی ڕووکارەکە بەبێ API Key.",
+    demoPrivacy: "پەیامەکانی دۆخی تاقیکردنەوە لە وێبگەڕەکەدا دەمێننەوە و بۆ Gemini نانێردرێن.",
     export: "داگرتنی گفتوگۆ", exported: "گفتوگۆکە بە شێوەی فایلی دەق داگیرا.",
   },
 };

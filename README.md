@@ -5,6 +5,7 @@ A lightweight, responsive, open-source AI chat interface for learning, coding, a
 ## Features
 
 - Responsive chat interface with keyboard support and accessible status updates.
+- A local, deterministic demo with bilingual examples that needs no API key and makes no AI requests.
 - English and Sorani interface with right-to-left layout, translated feedback and mixed-direction messages.
 - Multi-turn context kept in memory in the current browser tab; it is not saved across reloads. Long conversations retain the latest complete exchanges within the request limits.
 - Optional local plain-text download of successful exchanges.
@@ -25,7 +26,15 @@ A lightweight, responsive, open-source AI chat interface for learning, coding, a
 2. Run the Vercel development server with `npx vercel dev` (install the Vercel CLI or allow `npx` to download it).
 3. Open the local URL printed by Vercel.
 
-The static page can be previewed with any local static server, but chat requests require the Vercel serverless runtime.
+### Try without an API key
+
+From the repository directory, run:
+
+```sh
+python3 -m http.server 8080
+```
+
+Visit `http://localhost:8080/?demo=1`. The demo supports English and Sorani and shows prepared examples, not generated AI responses. Demo inputs are never sent to the Gemini API. Live chat requires the Vercel serverless runtime and a configured API key.
 
 ## Deploy to Vercel
 
@@ -65,6 +74,7 @@ The tests mock the Gemini service and do not require a live API key or incur pro
 ├── app.js               # Browser chat behavior
 ├── chat-utils.js        # Request bounds and transcript formatting
 ├── i18n.js              # English and Central Kurdish interface strings
+├── demo.js              # Local prepared examples (no API key)
 ├── index.html           # Vercel static entry point
 ├── styles.css           # Responsive interface styles
 ├── vercel.json          # Browser security headers
